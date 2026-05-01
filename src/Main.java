@@ -9,6 +9,7 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         DateTimeFormatter formatter= DateTimeFormatter.ofPattern("HH:mm:ss");
         LocalTime alarmTime =null ;
+        String filePath = "sonican-lo-fi-music-loop-sentimental-jazzy-love-473154.wav";
         while (alarmTime == null){
             try {
                 System.out.print("Enter an alarm time [HH:MM:SS]: ");
@@ -21,7 +22,7 @@ public class Main {
                 System.out.println("Invalid alarm time format");
             }
         }
-        AlarmClock clock =  new AlarmClock(alarmTime);
+        AlarmClock clock =  new AlarmClock(alarmTime, filePath);
         Thread alarmThread = new Thread(clock);
         alarmThread.start();
         sc.close();
