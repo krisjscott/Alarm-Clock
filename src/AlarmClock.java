@@ -1,16 +1,18 @@
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.*;
 import java.awt.*;
 import java.io.File;
 import java.time.LocalTime;
 import java.util.InputMismatchException;
+import java.util.Scanner;
 
 public class AlarmClock implements Runnable{
     private final LocalTime alarmTime;
     private final String filePath;
-    AlarmClock(LocalTime alarmTime, String filePath){
+    private final Scanner sc;
+    AlarmClock(LocalTime alarmTime, String filePath,  Scanner sc){
         this.alarmTime = alarmTime;
         this.filePath = filePath;
+        this.sc = sc;
     }
     @Override
     public void run() {
@@ -30,13 +32,19 @@ public class AlarmClock implements Runnable{
 
         }
         System.out.println("\n Alarm Clock has been stopped");
-        sound();
+        sound(filePath);
     }
 
     private void sound(String filePath) {
         File audio = new File(filePath);
-        try {
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(audio);
+        try(AudioInputStream audioStream = AudioSystem.getAudioInputStream(audio)) {
+           Clip clip = AudioSystem.getClip();
+           clip.open(audioStream);
+           clip.start();
+           System.out.println("Press ENTER to stop: ");
+           sc.nextLine();
+           clip.stop();
+           sc.close();
         }
         catch(InputMismatchException e){
             System.out.println("Input Mismatch");
@@ -47,6 +55,10 @@ public class AlarmClock implements Runnable{
         catch (java.io.IOException e){
             System.out.println("IO Error");
         }
+        catch (LineUnavailableException e) {
+            throw new RuntimeException(e);
+        }
+
 
     }
 }

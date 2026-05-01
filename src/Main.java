@@ -22,9 +22,9 @@ public class Main {
                 System.out.println("Invalid alarm time format");
             }
         }
-        AlarmClock clock =  new AlarmClock(alarmTime, filePath);
+        AlarmClock clock =  new AlarmClock(alarmTime, filePath, sc);
         Thread alarmThread = new Thread(clock);
         alarmThread.start();
-        sc.close();
+
     }
 }
